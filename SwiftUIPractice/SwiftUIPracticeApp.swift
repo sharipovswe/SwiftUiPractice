@@ -9,6 +9,8 @@ import SwiftUI
 
 @main
 struct SwiftUIPracticeApp: App {
+    // body property call swift ui
+    // and you can see use some
     var body: some Scene {
         WindowGroup {
             ContentView()

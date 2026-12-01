@@ -22,7 +22,7 @@ struct HikesView: View {
                 }
                 //for:Hikes.self bu navigation type buyerda hikes type list bilan bir xil bolganligi uchun navigate qiladi
             }.navigationTitle("Hikes").navigationDestination(for: Hikes.self) {
-                hike in Text(hike.name)
+                hike in HikesDetailView(hike: hike)
             }
         }
     }
