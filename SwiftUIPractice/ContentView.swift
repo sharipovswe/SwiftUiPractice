@@ -5,24 +5,26 @@
 //  Created by Sharif on 27/11/26.
 //
 
-import Combine
+import Observation
 import SwiftUI
 
 // Pre ios 17
-
-class AppState: ObservableObject {
-    @Published var isOn: Bool = false
+@Observable
+class AppState {
+    var isOn: Bool = false
 }
 
 struct LightBublbView: View {
-    @EnvironmentObject private var appState: AppState
+    @Environment(AppState.self) private var appState: AppState
     var body: some View {
+        @Bindable var appState = appState
         Image(systemName: appState.isOn ? "lightbulb.fill" : "lightbulb").font(
             .largeTitle
         ).foregroundStyle(appState.isOn ? .yellow : .black)
-        Button("Toggle") {
-            appState.isOn.toggle()
-        }
+        Toggle("isOn",isOn: $appState.isOn)
+        /* Button("Toggle") {
+              appState.isOn.toggle()
+          }*/
     }
 }
 
@@ -33,7 +35,7 @@ struct LightRoomView: View {
 }
 
 struct ContentView: View {
-    @EnvironmentObject private var appState: AppState
+    @Environment(AppState.self) private var appState: AppState
     var body: some View {
         VStack {
             LightRoomView()
@@ -45,5 +47,5 @@ struct ContentView: View {
 
 #Preview {
     // app stat injected in the hire
-    ContentView().environmentObject(AppState())
+    ContentView().environment(AppState())
 }
