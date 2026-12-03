@@ -7,33 +7,29 @@
 
 import SwiftUI
 
-struct ContentView: View {
-    @State private var search: String = ""
-    @State private var friends: [String] = [
-        "John", "Mary", "Steven", "Stave", "Jerry",
-    ]
-    @State private var filterFriends: [String] = []
+struct LightBublbView: View {
+    @Binding var isOn: Bool
     var body: some View {
-        VStack {
-
-            List( filterFriends, id: \.self) {
-                friend in Text(friend)
-            }.listStyle(.plain).searchable(text:$search).onChange(of:search){
-                if search.isEmpty{
-                    filterFriends = friends
-                } else {
-                    filterFriends = friends.filter{$0.contains(search)}
-                }
-            }
-            Spacer()
-        }.padding().onAppear(perform: {
-            filterFriends = friends
-        }).navigationTitle("Friends")
+        Image(systemName: isOn ? "lightbulb.fill" : "lightbulb").font(
+            .largeTitle
+        ).foregroundStyle(isOn ? .yellow : .black)
+        Button("Toggle") {
+            isOn.toggle()
+        }
     }
 }
 
-#Preview {  // this mac row generated ui code macros this macoross generated ui
-    NavigationStack {
-        ContentView()
+struct ContentView: View {
+    @State private var isLightOn: Bool = false
+    var body: some View {
+        VStack {
+            LightBublbView(isOn: $isLightOn)
+        }.padding().frame(maxWidth: .infinity, maxHeight: .infinity).background(
+            isLightOn ? .black : .white
+        )
     }
+}
+
+#Preview {
+    ContentView()
 }
