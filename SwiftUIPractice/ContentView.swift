@@ -8,23 +8,12 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var count : Int = 0
     var body: some View {
-        ScrollView {
-            AsyncImage(url: URL(string: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGoiGKECa--1qI_0Fopqy6SfcPG-kHcHhJeDT8C-52Hhxbf_igea8UgHk&s=10")) { image in
-                image
-                    .resizable()
-                    .scaledToFit() // Optional: prevents distortion
-            } placeholder: {
-                Text("Downloading...")
-            }
-            Image("costarica").resizable().aspectRatio(contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 25,style: .continuous))
-       
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!,I'm John doe").foregroundStyle(.green).fontWeight(.bold).padding([.top,.bottom],40)// this view modifaier
+        Text("\(count)").font(.largeTitle)
+        Button("Increment"){
+            count += 1
         }
-        .padding()
     }
 }
 
