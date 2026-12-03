@@ -13,7 +13,9 @@ struct SwiftUIPracticeApp: App {
     // and you can see use some
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack{
+                ContentView()
+            }
         }
     }
 }
