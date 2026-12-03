@@ -5,31 +5,45 @@
 //  Created by Sharif on 27/11/26.
 //
 
+import Combine
 import SwiftUI
 
+// Pre ios 17
+
+class AppState: ObservableObject {
+    @Published var isOn: Bool = false
+}
+
 struct LightBublbView: View {
-    @Binding var isOn: Bool
+    @EnvironmentObject private var appState: AppState
     var body: some View {
-        Image(systemName: isOn ? "lightbulb.fill" : "lightbulb").font(
+        Image(systemName: appState.isOn ? "lightbulb.fill" : "lightbulb").font(
             .largeTitle
-        ).foregroundStyle(isOn ? .yellow : .black)
+        ).foregroundStyle(appState.isOn ? .yellow : .black)
         Button("Toggle") {
-            isOn.toggle()
+            appState.isOn.toggle()
         }
     }
 }
 
+struct LightRoomView: View {
+    var body: some View {
+        LightBublbView()
+    }
+}
+
 struct ContentView: View {
-    @State private var isLightOn: Bool = false
+    @EnvironmentObject private var appState: AppState
     var body: some View {
         VStack {
-            LightBublbView(isOn: $isLightOn)
+            LightRoomView()
         }.padding().frame(maxWidth: .infinity, maxHeight: .infinity).background(
-            isLightOn ? .black : .white
+            appState.isOn ? .black : .white
         )
     }
 }
 
 #Preview {
-    ContentView()
+    // app stat injected in the hire
+    ContentView().environmentObject(AppState())
 }

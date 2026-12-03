@@ -11,11 +11,10 @@ import SwiftUI
 struct SwiftUIPracticeApp: App {
     // body property call swift ui
     // and you can see use some
+    @StateObject private var appState = AppState()
     var body: some Scene {
         WindowGroup {
-
-                ContentView()
-            
+            ContentView().environmentObject(appState)
         }
     }
 }
