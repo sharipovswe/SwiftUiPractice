@@ -8,44 +8,38 @@
 import Observation
 import SwiftUI
 
-// Pre ios 17
-@Observable
-class AppState {
-    var isOn: Bool = false
-}
-
-struct LightBublbView: View {
-    @Environment(AppState.self) private var appState: AppState
-    var body: some View {
-        @Bindable var appState = appState
-        Image(systemName: appState.isOn ? "lightbulb.fill" : "lightbulb").font(
-            .largeTitle
-        ).foregroundStyle(appState.isOn ? .yellow : .black)
-        Toggle("isOn",isOn: $appState.isOn)
-        /* Button("Toggle") {
-              appState.isOn.toggle()
-          }*/
-    }
-}
-
-struct LightRoomView: View {
-    var body: some View {
-        LightBublbView()
-    }
-}
-
 struct ContentView: View {
-    @Environment(AppState.self) private var appState: AppState
+    @State private var city: String = ""
+    @State private var isFetchVeather: Bool = false
+    @State private var weather: Weather?
+    let geocodingClient = GeoCodingClient()
+    let weatherClient = WeatherClient()
+    private func fetchingWeather() async {
+        do {
+            guard
+                let location = try await geocodingClient.coordinateByCity(city)
+            else { return }
+            weather = try await weatherClient.fetchWeather(location: location)
+        } catch {
+            print(error)
+        }
+    }
     var body: some View {
-        VStack {
-            LightRoomView()
-        }.padding().frame(maxWidth: .infinity, maxHeight: .infinity).background(
-            appState.isOn ? .black : .white
-        )
+        TextField("City", text: $city).textFieldStyle(.roundedBorder).onSubmit {
+            isFetchVeather = true
+        }.task(id: isFetchVeather) {
+            if isFetchVeather {
+                await fetchingWeather()
+                isFetchVeather = false
+                city = ""
+            }
+        }
+        if let weather {
+            Text(MeasurementFormatter.temperature(value: weather.temp)).font(.system(size: 100))
+        }
+        Spacer()
     }
 }
-
 #Preview {
-    // app stat injected in the hire
-    ContentView().environment(AppState())
+    ContentView()
 }
