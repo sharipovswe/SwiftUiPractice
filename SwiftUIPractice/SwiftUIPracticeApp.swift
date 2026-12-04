@@ -9,9 +9,10 @@ import SwiftUI
 
 @main
 struct SwiftUIPracticeApp: App {
+    @StateObject private var storemodel = StoreModel(webserive: Webservice(),products: [Product(id: 0, title: "", price: 0.0)])
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView().environmentObject(storemodel)
         }
     }
 }

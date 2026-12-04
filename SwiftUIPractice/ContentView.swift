@@ -9,17 +9,27 @@ import Observation
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var vm = ProductListViewModel(webservice: WebService())
-    var body: some View {
-        VStack{
-            List(vm.products){
-                product in Text(product.title)
-            }.task {
-                await vm.populateProducts()
-            }
+    @EnvironmentObject private var storeModel: StoreModel
+    private func populateProducts()async {
+        do {
+            try await storeModel.populateProducts()
+        } catch {
+            print(error)
         }
     }
+    var body: some View {
+        VStack{
+            List(storeModel.products){
+                product in Text(product.title)
+                Text(product.price as NSNumber ,formatter:  NumberFormatter.currency )
+            }
+        }.task {
+            await populateProducts()
+        }.padding()
+    }
 }
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View{
+        ContentView().environmentObject( StoreModel(webserive: Webservice(),products: [Product(id: 0, title: "", price: 0.0)]))
+    }
 }
