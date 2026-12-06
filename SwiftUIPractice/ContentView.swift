@@ -9,27 +9,23 @@ import Observation
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject private var storeModel: StoreModel
-    private func populateProducts()async {
-        do {
-            try await storeModel.populateProducts()
-        } catch {
-            print(error)
-        }
+    @State private var email: String = ""
+    @State private var password: String = ""
+    var isValidate: Bool{
+        return !email.isEmpty && !password.isEmpty && email.isValidateEmail
     }
     var body: some View {
-        VStack{
-            List(storeModel.products){
-                product in Text(product.title)
-                Text(product.price as NSNumber ,formatter:  NumberFormatter.currency )
-            }
-        }.task {
-            await populateProducts()
-        }.padding()
+        Form {
+            TextField("Email",text: $email).textInputAutocapitalization(.never)
+            TextField("Password",text:$password)
+            Button("Password"){
+                
+            }.disabled(!isValidate)
+        }
     }
 }
-struct ContentView_Previews: PreviewProvider {
+struct ContentView_Previews:PreviewProvider {
     static var previews: some View{
-        ContentView().environmentObject( StoreModel(webserive: Webservice(),products: [Product(id: 0, title: "", price: 0.0)]))
+        ContentView()
     }
 }
