@@ -8,45 +8,55 @@
 import Observation
 import SwiftUI
 
-struct ContentView: View {
-    @State private var email: String = ""
-    @State private var password: String = ""
-    @State private var loginFormError = LoginFormError()
-    private func clearForm(){
-        loginFormError = LoginFormError()
+struct LoginState {
+    var email: String = ""
+    var password: String = ""
+    var emailError: LoginError?
+    var passwordError: LoginError?
+    mutating func clearErrors() {
+        emailError = nil
+        passwordError = nil
     }
-    var isFormValid : Bool{
-        clearForm()
+    mutating func isValid() -> Bool {
+        clearErrors()
         if email.isEmpty {
-            loginFormError.email = "Email is required!"
+            emailError = LoginError.emailEmpty
         } else if !email.isValidateEmail {
-            loginFormError.email = "Email is not correct format!"
+            emailError = LoginError.emailEmpty
         }
         if password.isEmpty {
-            loginFormError.password = "Password is required!"
+            emailError = LoginError.emailEmpty
         }
-        return loginFormError.email.isEmpty && loginFormError.password.isEmpty
+        return emailError == nil && passwordError == nil
+
     }
+}
+struct ContentView: View {
+    @State private var loginState = LoginState(
+      
+    )
+
     var body: some View {
         Form {
-            TextField("Email",text: $email).textInputAutocapitalization(.never)
-            if !loginFormError.email.isEmpty {
-                Text(loginFormError.email).font(.caption)
+            TextField("Email", text: $loginState.email)
+                .textInputAutocapitalization(.never)
+            if let emailError = loginState.emailError {
+                Text("\(loginState.emailError)").font(.caption)
             }
-            SecureField("Password",text:$password)
-            if !loginFormError.password.isEmpty {
-                Text(loginFormError.password).font(.caption)
+            SecureField("Password", text: $loginState.password)
+            if let passwordError = loginState.passwordError {
+                Text("\(loginState.passwordError)").font(.caption)
             }
-            Button("Login"){
-                if isFormValid {
+            Button("Login") {
+                if loginState.isValid(){
                     
                 }
             }
         }
     }
 }
-struct ContentView_Previews:PreviewProvider {
-    static var previews: some View{
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
         ContentView()
     }
 }
