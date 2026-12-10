@@ -29,12 +29,15 @@ struct ContentView: View {
     }
 }
 struct ContentView_Previews: PreviewProvider {
+   
     static var previews: some View {
-        ContentView().environmentObject( CoffeeModel(webservice:Webservice(),orders: []))
+        var config = Configuration()
+        ContentView().environmentObject( CoffeeModel(webservice: Webservice(baseURL: config.environment.baseURL),orders: []))
     }
 }
 struct OrderCellView: View {
     let order: Order
+
     var body: some View {
         HStack{
             VStack{

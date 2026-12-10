@@ -11,8 +11,12 @@ import SwiftUI
 struct SwiftUIPracticeApp: App {
     @StateObject private var model: CoffeeModel
     init() {
-        let webservice = Webservice()
-        _model = StateObject(wrappedValue: CoffeeModel(webservice: webservice,orders: []))
+        var config = Configuration()
+
+        let webservice = Webservice(baseURL: config.environment.baseURL)
+        _model = StateObject(
+            wrappedValue: CoffeeModel(webservice: webservice, orders: [])
+        )
     }
     var body: some Scene {
         WindowGroup {
