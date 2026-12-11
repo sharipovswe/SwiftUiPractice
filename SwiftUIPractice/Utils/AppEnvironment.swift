@@ -8,13 +8,17 @@ import Foundation
 
 enum EndPoints {
     case allOrders
+    case placeOrder
     var path: String {
         switch self {
         case .allOrders:
             return "/test/orders"
+        case .placeOrder:
+            return "/test/new-order"
         }
     }
 }
+
 struct Configuration {
     lazy var environment = {
         guard let env = ProcessInfo.processInfo.environment["ENV"] else {
@@ -26,6 +30,7 @@ struct Configuration {
         return AppEnvironment.dev
     }()
 }
+
 enum AppEnvironment: String {
     case dev
     case test
