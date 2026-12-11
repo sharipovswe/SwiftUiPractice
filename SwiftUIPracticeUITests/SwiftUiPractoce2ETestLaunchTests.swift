@@ -4,7 +4,7 @@
 //
 //  Created by Sharif on 10/12/26.
 //
-/*import XCTest
+/* import XCTest
  class SwiftUiPractoce2ETestLaunchTests: XCTestCase {
      override class var runsForEachTargetApplicationUIConfiguration: Bool {
          true
@@ -21,7 +21,7 @@
          attachment.name = "Launch Screen"
          attachment.lifetime = .keepAlways
          app(attachment)
-         
+
      }
  }
-*/
+ */

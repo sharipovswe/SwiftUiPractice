@@ -18,6 +18,7 @@ struct SwiftUIPracticeApp: App {
             wrappedValue: CoffeeModel(webservice: webservice, orders: [])
         )
     }
+
     var body: some Scene {
         WindowGroup {
             ContentView().environmentObject(model)

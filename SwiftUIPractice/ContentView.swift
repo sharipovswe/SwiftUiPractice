@@ -17,6 +17,7 @@ struct ContentView: View {
             print(error)
         }
     }
+
     var body: some View {
         VStack {
             if model.orders.isEmpty {
@@ -31,8 +32,8 @@ struct ContentView: View {
         }
     }
 }
-struct ContentView_Previews: PreviewProvider {
 
+struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         var config = Configuration()
         ContentView().environmentObject(
@@ -43,6 +44,7 @@ struct ContentView_Previews: PreviewProvider {
         )
     }
 }
+
 struct OrderCellView: View {
     let order: Order
 
@@ -54,7 +56,6 @@ struct OrderCellView: View {
                     .accessibilityIdentifier("coffeeNameAndSizeText").opacity(
                         0.5
                     )
-
             }
             Spacer()
             Text(order.total as NSNumber, formatter: NumberFormatter.currency)
